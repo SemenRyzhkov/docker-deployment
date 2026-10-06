@@ -128,6 +128,7 @@ services:
 #      - DISCOVERY_SERVICE_URL=${DISCOVERY_SERVICE_URL}
 #      - ZIPKIN_URL=${ZIPKIN_URL}
 
+  #  http://localhost:8761/
   discovery-service:
     image: "discovery-service"
     container_name: "discovery-service"
@@ -204,6 +205,22 @@ services:
       CLUSTER_ID: X1oISRwqQ1yqeRlIjsegqQ
     volumes:
       - kafka-data:/var/lib/kafka/data
+
+  #  http://localhost:28080/
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    ports:
+      - "28080:8080"
+    depends_on:
+      kafka:
+        condition: service_started
+      schema-registry:
+        condition: service_started
+    environment:
+      KAFKA_CLUSTERS_0_NAME: kafka
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      KAFKA_CLUSTERS_0_SCHEMAREGISTRY: http://schema-registry:8081
+      KAFKA_CLUSTERS_0_SCHEMANAMETEMPLATE: "%s-value"
 
   schema-registry:
     image: confluentinc/cp-schema-registry:7.5.2
