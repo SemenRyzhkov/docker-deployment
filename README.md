@@ -7,6 +7,7 @@
 <h3>Docker Deployment всех микросервисов</h3>
 <h4>docker-compose и скрипты для запуска всех микросервисов</h4>
 
+./start_containers.sh - запускает контейнеры.
 ./register_debezium.sh - отправляет конфигурацию Debezium Postgres Connector в Kafka Connect.
 ./submit_requests.sh - отправляет запросы в микросервисы.
 ./read_topics.sh - читает сообщения из топиков Kafka.
