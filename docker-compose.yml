@@ -168,7 +168,7 @@ services:
       - ZIPKIN_URL=${ZIPKIN_URL}
       - KEYCLOAK_URL=${KEYCLOAK_URL}
       - KEYCLOAK_CLIENT_SECRET=${KEYCLOAK_CLIENT_SECRET}
-      -
+
   postgres:
     image: "postgres:16.1"
     container_name: "postgres"
